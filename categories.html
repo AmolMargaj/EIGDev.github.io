@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#142e2b">
+  <title>Categories � Ledgerly</title>
+  <link rel="stylesheet" href="styles.css"><script defer src="ui.js"></script>
+</head>
+<body data-page="categories">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <aside id="sidebar" class="sidebar" aria-label="Workspace navigation"></aside>
+  <div class="main-shell">
+    <header id="topbar" class="topbar"></header>
+    <main id="main-content" tabindex="-1">
+      <div class="page-heading"><div><p class="eyebrow">BRING A LITTLE ORDER</p><h1>Income &amp; expense lists</h1><p>The categories and subcategories behind every entry.</p></div><button class="button primary" data-action="add"><span data-icon="plus"></span>Add transaction</button></div>
+      <div id="storage-warning" class="storage-warning" role="alert" hidden></div>
+      <div class="categories-grid">
+        <section class="panel"><div class="panel-heading"><div><h2>Income list</h2><p>Your sources of income</p></div><span class="transaction-icon income" data-icon="arrowDown"></span></div><div class="table-scroll"><table><caption class="sr-only">Income categories</caption><thead><tr><th scope="col">Income ID</th><th scope="col">Name</th><th scope="col">Description</th></tr></thead><tbody id="income-categories"></tbody></table></div></section>
+        <section class="panel"><div class="panel-heading"><div><h2>Expense list</h2><p>Understand where you spend</p></div><span class="transaction-icon expense" data-icon="arrowUp"></span></div><div class="table-scroll"><table><caption class="sr-only">Expense categories</caption><thead><tr><th scope="col">Expense ID</th><th scope="col">Name</th><th scope="col">Description</th></tr></thead><tbody id="expense-categories"></tbody></table></div></section>
+        <section class="panel"><div class="panel-heading"><div><h2>Sub-income list</h2><p>A closer look at each income source</p></div></div><div class="table-scroll"><table><caption class="sr-only">Income subcategories and parent income IDs</caption><thead><tr><th scope="col">Sub-income ID</th><th scope="col">Name</th><th scope="col">Income ID</th></tr></thead><tbody id="income-subcategories"></tbody></table></div></section>
+        <section class="panel"><div class="panel-heading"><div><h2>Sub-expense list</h2><p>The details that make the difference</p></div></div><div class="table-scroll"><table><caption class="sr-only">Expense subcategories and parent expense IDs</caption><thead><tr><th scope="col">Sub-expense ID</th><th scope="col">Name</th><th scope="col">Expense ID</th></tr></thead><tbody id="expense-subcategories"></tbody></table></div></section>
+      </div>
+      <footer id="page-footer" class="page-footer"></footer>
+    </main>
+  </div>
+  <div id="dialog-root"></div><div id="toast" class="toast" role="status" hidden></div>
+  <noscript>Enable JavaScript to display category reference lists.</noscript>
+</body>
+</html>
