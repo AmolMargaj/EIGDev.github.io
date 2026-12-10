@@ -137,11 +137,11 @@
 
   function renderShell() {
     const navigation = [
-      { id: 'overview', name: 'Overview', url: '/index.html', icon: 'grid' },
-      { id: 'transactions', name: 'Transactions', url: '/transactions.html', icon: 'exchange' },
-      { id: 'accounts', name: 'Accounts', url: '/accounts.html', icon: 'wallet' },
-      { id: 'categories', name: 'Categories', url: '/categories.html', icon: 'layers' },
-      { id: 'reports', name: 'Reports', url: '/reports.html', icon: 'chart' }
+      { id: 'overview', name: 'Overview', url: 'index.html', icon: 'grid' },
+      { id: 'transactions', name: 'Transactions', url: 'transactions.html', icon: 'exchange' },
+      { id: 'accounts', name: 'Accounts', url: 'accounts.html', icon: 'wallet' },
+      { id: 'categories', name: 'Categories', url: 'categories.html', icon: 'layers' },
+      { id: 'reports', name: 'Reports', url: 'reports.html', icon: 'chart' }
     ];
     $('#sidebar').innerHTML = `
       <a class="brand" href="/index.html" aria-label="Ledgerly overview"><span class="brand-mark"><i></i><i></i><i></i></span>ledgerly<span class="brand-period">.</span></a>
@@ -150,7 +150,7 @@
       <nav aria-label="Main navigation">${navigation.map(item => `<a href="${item.url}" class="nav-item ${item.id === page ? 'active' : ''}" ${item.id === page ? 'aria-current="page"' : ''}>${icon(item.icon)}${item.name}${item.id === 'transactions' ? '<span id="nav-count" class="nav-count"></span>' : ''}</a>`).join('')}</nav>
       <div class="sidebar-bottom"><div class="sidebar-tip"><span class="tip-icon">${icon('leaf')}</span><h3>Good habits. Clear books.</h3><p>A few minutes each day can make all the difference.</p></div><div class="sidebar-status"><span class="status-dot"></span>Personal finance, simplified</div></div>`;
     $('#topbar').innerHTML = `<div class="breadcrumb"><button id="menu-toggle" class="button icon-button mobile-menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">${icon('menu')}</button><span>Workspace</span>${icon('chevron')}<strong>${navigation.find(item => item.id === page).name}</strong></div><div class="topbar-right"><span class="local-indicator"><span class="status-dot"></span>Local workspace</span><span class="topbar-divider"></span><span class="profile-avatar" title="Personal workspace">AM</span></div>`;
-    $('#page-footer').innerHTML = `<span class="inline-icon">${icon('info')}Based on your spreadsheet · Unclear entries use sample data.</span><span>INR (?) · Stored in this browser</span>`;
+    $('#page-footer').innerHTML = `<span class="inline-icon">${icon('info')}Based on your spreadsheet Â· Unclear entries use sample data.</span><span>INR (?) Â· Stored in this browser</span>`;
     const backdrop = document.createElement('button');
     backdrop.className = 'sidebar-backdrop';
     backdrop.setAttribute('aria-label', 'Close navigation');
@@ -177,7 +177,7 @@
     const records = filteredRecords();
     $('#recent-transactions').innerHTML = records.slice(0, 5).map(record => {
       const account = accountFor(record);
-      return `<tr><td><div class="transaction-name"><span class="transaction-icon ${record.type}">${icon(record.type === 'income' ? 'arrowDown' : 'arrowUp')}</span><div><strong>${escapeHtml(record.note || categoryFor(record).name)}</strong><small>${escapeHtml(categoryFor(record).name)} · ${escapeHtml(subcategoryFor(record).name)}</small></div></div></td><td><span class="account-cell"><i class="account-dot ${account.color}"></i>${escapeHtml(account.name)}</span></td><td class="date-cell">${dateLabel(record.date, { day: '2-digit', month: 'short' })}<small>${record.time}</small></td><td class="amount ${record.type === 'income' ? 'positive' : ''}">${record.type === 'income' ? '+' : '?'}${money(record.amount)}</td><td><span class="badge ${record.type}">${record.type === 'income' ? 'Income' : 'Expense'}</span></td></tr>`;
+      return `<tr><td><div class="transaction-name"><span class="transaction-icon ${record.type}">${icon(record.type === 'income' ? 'arrowDown' : 'arrowUp')}</span><div><strong>${escapeHtml(record.note || categoryFor(record).name)}</strong><small>${escapeHtml(categoryFor(record).name)} Â· ${escapeHtml(subcategoryFor(record).name)}</small></div></div></td><td><span class="account-cell"><i class="account-dot ${account.color}"></i>${escapeHtml(account.name)}</span></td><td class="date-cell">${dateLabel(record.date, { day: '2-digit', month: 'short' })}<small>${record.time}</small></td><td class="amount ${record.type === 'income' ? 'positive' : ''}">${record.type === 'income' ? '+' : '?'}${money(record.amount)}</td><td><span class="badge ${record.type}">${record.type === 'income' ? 'Income' : 'Expense'}</span></td></tr>`;
     }).join('') || emptyRow(5);
     $('#transaction-count').textContent = `Showing ${Math.min(records.length, 5)} of ${records.length} transactions`;
     const colors = ['#e1a777', '#39836d', '#a8b7ae'];
@@ -190,7 +190,7 @@
     $('#expense-legend').innerHTML = parts.map(part => `<div class="legend-row"><span class="legend-label"><i style="background:${part.color}"></i>${part.name}</span><strong>${money(part.amount)}</strong><span class="legend-percent">${totals.expense ? Math.round(part.amount / totals.expense * 100) : 0}%</span></div>`).join('');
     $('#account-preview').innerHTML = accounts.slice(0, 3).map(account => {
       const balance = accountBalance(account.id);
-      return `<article class="account-preview"><div class="account-preview-top"><span class="account-icon ${account.color}">${icon(account.icon)}</span><span>${groupFor(account).name}</span></div><h3>${account.name}</h3><strong class="${balance < 0 ? 'negative' : ''}">${money(balance)}</strong><small>Account · ${account.id}</small></article>`;
+      return `<article class="account-preview"><div class="account-preview-top"><span class="account-icon ${account.color}">${icon(account.icon)}</span><span>${groupFor(account).name}</span></div><h3>${account.name}</h3><strong class="${balance < 0 ? 'negative' : ''}">${money(balance)}</strong><small>Account Â· ${account.id}</small></article>`;
     }).join('');
     $('#daily-balance').innerHTML = balanceRows([state.date]);
   }
@@ -216,7 +216,7 @@
         const account = accountFor(record);
         const category = categoryFor(record);
         const child = subcategoryFor(record);
-        return `<tr><td class="date-cell">${dateLabel(record.date)}<small>${record.time}</small></td><td>${groupFor(account).name}<small>${account.group}</small></td><td><strong>${account.name}</strong><small>${account.id}</small></td><td>${category.name}<small>${category.id}</small></td><td>${child.name}<small>${child.id}</small></td><td class="amount ${type === 'income' ? 'positive' : ''}">${money(record.amount)}</td><td>${escapeHtml(record.note || '—')}</td></tr>`;
+        return `<tr><td class="date-cell">${dateLabel(record.date)}<small>${record.time}</small></td><td>${groupFor(account).name}<small>${account.group}</small></td><td><strong>${account.name}</strong><small>${account.id}</small></td><td>${category.name}<small>${category.id}</small></td><td>${child.name}<small>${child.id}</small></td><td class="amount ${type === 'income' ? 'positive' : ''}">${money(record.amount)}</td><td>${escapeHtml(record.note || 'Â—')}</td></tr>`;
       }).join('') || emptyRow(7);
     });
     $('[data-action="export"]').disabled = !records.length;
@@ -225,7 +225,7 @@
   function renderReports() {
     const dates = reportDates();
     $('#report-net').textContent = money(sum(state.records.map(record => record.type === 'income' ? record.amount : -record.amount)));
-    $('#report-day-count').textContent = `${dates.length} recorded ${dates.length === 1 ? 'day' : 'days'} · All accounts`;
+    $('#report-day-count').textContent = `${dates.length} recorded ${dates.length === 1 ? 'day' : 'days'} Â· All accounts`;
     $('#report-balances').innerHTML = dates.length ? balanceRows(dates) : emptyRow(5);
     $('[data-action="export"]').disabled = !dates.length;
   }
@@ -240,10 +240,10 @@
     $('#dialog-root').innerHTML = `<dialog id="transaction-dialog" class="modal" aria-labelledby="dialog-title">
       <div class="modal-heading"><div><h2 id="dialog-title">New transaction</h2><p>A little clarity for every rupee.</p></div><button class="button icon-button" data-action="close-dialog" aria-label="Close dialog">${icon('close')}</button></div>
       <form id="transaction-form"><div class="form-grid">
-        <label class="full-width">Transaction type<select id="entry-type" name="type"><option value="expense">Expense · Money out</option><option value="income">Income · Money in</option></select></label>
+        <label class="full-width">Transaction type<select id="entry-type" name="type"><option value="expense">Expense Â· Money out</option><option value="income">Income Â· Money in</option></select></label>
         <label>Amount (?)<input name="amount" type="number" min="0.01" max="999999999" step="0.01" placeholder="0.00" required></label>
         <label>Date<input name="date" type="date" min="1900-01-01" max="9999-12-31" required></label>
-        <label class="full-width">Account<select name="account">${accounts.map(account => `<option value="${account.id}">${account.name} · ${account.id}</option>`).join('')}</select></label>
+        <label class="full-width">Account<select name="account">${accounts.map(account => `<option value="${account.id}">${account.name} Â· ${account.id}</option>`).join('')}</select></label>
         <label>Category<select id="entry-category" name="category"></select></label>
         <label>Subcategory<select id="entry-subcategory" name="subcategory"></select></label>
         <label class="full-width">Note<textarea name="note" rows="3" maxlength="160" placeholder="What was this transaction for? (optional)"></textarea></label>
