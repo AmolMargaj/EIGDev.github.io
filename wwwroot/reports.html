@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#142e2b">
+  <title>Daily report � Ledgerly</title>
+  <link rel="stylesheet" href="styles.css"><script defer src="ui.js"></script>
+</head>
+<body data-page="reports">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <aside id="sidebar" class="sidebar" aria-label="Workspace navigation"></aside>
+  <div class="main-shell">
+    <header id="topbar" class="topbar"></header>
+    <main id="main-content" tabindex="-1">
+      <div class="page-heading"><div><p class="eyebrow">THE BIG PICTURE</p><h1>Daily balance report</h1><p>Close each day with confidence.</p></div><div class="heading-actions"><button class="button secondary" data-action="export"><span data-icon="download"></span>Export report</button><button class="button primary" data-action="add"><span data-icon="plus"></span>Add transaction</button></div></div>
+      <div id="storage-warning" class="storage-warning" role="alert" hidden></div>
+      <section class="report-highlight"><div><span class="eyebrow">YOUR DAY-WISE OPEN &amp; CLOSE</span><h2>A clear view of every day.</h2><p>Daily balances, calculated from your recorded transactions.</p></div><div class="report-net"><span>All-time net balance</span><strong id="report-net">?4,250.00</strong><small>All accounts � INR</small></div></section>
+      <section class="panel"><div class="panel-heading"><div><h2>Day-wise open / close</h2><p id="report-day-count">1 recorded day � All accounts</p></div><span class="soft-icon" data-icon="chart"></span></div><div class="table-scroll"><table class="report-table"><caption class="sr-only">Daily opening balance, total income, total expense, and closing balance</caption><thead><tr><th scope="col">Date</th><th scope="col" class="number">Opening balance</th><th scope="col" class="number">Total income</th><th scope="col" class="number">Total expense</th><th scope="col" class="number">Closing balance</th></tr></thead><tbody id="report-balances"></tbody></table></div><p class="panel-note inline-icon"><span data-icon="info"></span>Closing balance = opening balance + total income ? total expenses.</p></section>
+      <div class="information-note"><span data-icon="info"></span><p>The opening balance carries forward all earlier recorded activity. The first recorded day starts at zero. This report is calculated, not an accounting period lock.</p></div>
+      <footer id="page-footer" class="page-footer"></footer>
+    </main>
+  </div>
+  <div id="dialog-root"></div><div id="toast" class="toast" role="status" hidden></div>
+  <noscript>Enable JavaScript to calculate daily balances and export reports.</noscript>
+</body>
+</html>

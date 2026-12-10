@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#142e2b" />
+    <meta name="description" content="Income and expense ledger based on your account spreadsheet." />
+    <title>Ledgerly � Income & expenses</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%231c785d'/%3E%3Cpath d='M12 10v20h17v-5H17V10z' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="ui.js"></script>
+</head>
+<body data-page="overview">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <aside id="sidebar" class="sidebar" aria-label="Workspace navigation"></aside>
+  <div class="main-shell">
+    <header id="topbar" class="topbar"></header>
+    <main id="main-content" tabindex="-1">
+      <div class="page-heading">
+        <div><p class="eyebrow">YOUR MONEY, AT A GLANCE</p><h1>Income &amp; expenses</h1><p>A little more clarity. A lot more control.</p></div>
+        <div class="heading-actions"><label class="date-picker"><span data-icon="calendar"></span><input id="selected-date" type="date" value="2024-07-01" min="1900-01-01" max="9999-12-31" aria-label="Selected day"></label><button class="button primary" data-action="add"><span data-icon="plus"></span>Add transaction</button></div>
+      </div>
+      <div id="storage-warning" class="storage-warning" role="alert" hidden></div>
+      <div class="section-kicker"><h2>Daily overview</h2><span id="overview-date" class="muted">Monday, 1 July 2024</span></div>
+      <section class="summary-grid" aria-label="Daily financial summary">
+        <article class="summary-card green"><div class="summary-top"><span>Total income</span><span class="summary-icon" data-icon="arrowDown"></span></div><strong class="summary-value" data-total="income">₹6,000.00</strong><span class="summary-tag">Money in</span><div class="summary-detail"><span class="small-dot"></span><span id="income-count">2 income transactions</span></div></article>
+        <article class="summary-card orange"><div class="summary-top"><span>Total expenses</span><span class="summary-icon" data-icon="arrowUp"></span></div><strong class="summary-value" data-total="expense">₹1,750.00</strong><span class="summary-tag">Money out</span><div class="summary-detail"><span class="small-dot"></span><span id="expense-count">2 expense transactions</span></div></article>
+        <article class="summary-card featured"><div class="summary-top"><span>Closing balance</span><span class="summary-icon" data-icon="wallet"></span></div><strong class="summary-value" data-total="closing">₹4,250.00</strong><span class="summary-tag">Available balance</span><div class="summary-detail"><span class="small-dot"></span>Opening + income − expenses</div></article>
+        <article class="summary-card blue"><div class="summary-top"><span>Opening balance</span><span class="summary-icon" data-icon="clock"></span></div><strong class="summary-value" data-total="opening">₹0.00</strong><span class="summary-tag">Carried forward</span><div class="summary-detail"><span class="small-dot"></span>Balance at the start of the day</div></article>
+      </section>
+      <div class="dashboard-grid">
+        <section class="panel transactions-panel">
+          <div class="panel-heading"><div><h2>Recent transactions</h2><p>Every inflow and outflow, in one place.</p></div><a class="text-link" href="/transactions.html">View all <span data-icon="chevron"></span></a></div>
+          <div class="table-toolbar"><div class="tabs" role="group" aria-label="Transaction type"><button class="active" data-filter="all" aria-pressed="true">All transactions</button><button data-filter="income" aria-pressed="false">Income</button><button data-filter="expense" aria-pressed="false">Expenses</button></div><label class="search-field"><span data-icon="search"></span><input id="transaction-search" type="search" placeholder="Search transactions" aria-label="Search transactions"></label></div>
+          <div class="table-scroll"><table><caption class="sr-only">Recent transactions for the selected day</caption><thead><tr><th scope="col">Transaction</th><th scope="col">Account</th><th scope="col">Date &amp; time</th><th scope="col" class="number">Amount</th><th scope="col">Type</th></tr></thead><tbody id="recent-transactions"></tbody></table></div>
+          <div class="table-footer"><span id="transaction-count">4 transactions</span><span class="inline-icon muted"><span data-icon="check"></span>Daily activity</span></div>
+        </section>
+        <section class="panel breakdown-panel">
+          <div class="panel-heading"><div><h2>Expense breakdown</h2><p>Where your money goes</p></div></div>
+          <div class="donut-wrap"><div id="expense-donut" class="donut" role="img" aria-label="Expense breakdown"><div class="donut-center"><span>Total spent</span><strong data-total="expense">₹1,750.00</strong><small id="category-count">2 categories</small></div></div></div>
+          <div id="expense-legend" class="breakdown-legend"></div>
+          <div class="breakdown-tip"><span data-icon="leaf"></span>Small steps. A healthier financial picture.</div>
+        </section>
+      </div>
+      <div class="dashboard-bottom-grid">
+        <section class="panel"><div class="panel-heading"><div><h2>Your accounts</h2><p>Balances across your everyday accounts</p></div><a class="text-link" href="/accounts.html">All accounts <span data-icon="chevron"></span></a></div><div id="account-preview" class="account-preview-grid"></div></section>
+        <section class="panel daily-panel"><div class="panel-heading"><div><h2>Day-wise balance</h2><p>Start clear. End balanced.</p></div><span class="soft-icon" data-icon="calendar"></span></div><div class="table-scroll"><table class="balance-table"><caption class="sr-only">Selected day opening and closing balances</caption><thead><tr><th scope="col">Date</th><th scope="col">Opening</th><th scope="col">Income</th><th scope="col">Expenses</th><th scope="col">Closing</th></tr></thead><tbody id="daily-balance"></tbody></table></div><div class="daily-footer"><span class="inline-icon"><span data-icon="check"></span>Calculated from your entries</span><a class="text-link" href="/reports.html">View report <span data-icon="chevron"></span></a></div></section>
+      </div>
+      <footer id="page-footer" class="page-footer"></footer>
+    </main>
+  </div>
+  <div id="dialog-root"></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript>Enable JavaScript to display ledger entries and use filters and transaction forms.</noscript>
+</body>
+</html>

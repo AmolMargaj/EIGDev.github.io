@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#142e2b">
+  <title>Accounts � Ledgerly</title>
+  <link rel="stylesheet" href="styles.css"><script defer src="ui.js"></script>
+</head>
+<body data-page="accounts">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <aside id="sidebar" class="sidebar" aria-label="Workspace navigation"></aside>
+  <div class="main-shell">
+    <header id="topbar" class="topbar"></header>
+    <main id="main-content" tabindex="-1">
+      <div class="page-heading"><div><p class="eyebrow">A PLACE FOR EVERY RUPEE</p><h1>Your accounts</h1><p>Cash, bank accounts, and cards. One clear picture.</p></div><div class="heading-actions"><label class="date-picker"><span data-icon="calendar"></span><input id="selected-date" type="date" value="2024-07-01" min="1900-01-01" max="9999-12-31" aria-label="Balances through date"></label><button class="button primary" data-action="add"><span data-icon="plus"></span>Add transaction</button></div></div>
+      <div id="storage-warning" class="storage-warning" role="alert" hidden></div>
+      <div class="reference-layout">
+        <section class="panel"><div class="panel-heading"><div><h2>Account names</h2><p>The account directory from your spreadsheet</p></div><span class="count-pill">5 accounts</span></div><div class="table-scroll"><table><caption class="sr-only">Account IDs, groups, descriptions, and balances</caption><thead><tr><th scope="col">Account name</th><th scope="col">Account ID</th><th scope="col">Group ID</th><th scope="col">Description</th><th scope="col" class="number">Balance</th></tr></thead><tbody id="account-directory"></tbody></table></div><p class="panel-note" id="account-balance-note"></p></section>
+        <section class="panel"><div class="panel-heading"><div><h2>Account groups</h2><p>Organize your money, your way.</p></div></div><div class="table-scroll"><table><caption class="sr-only">Account group reference list</caption><thead><tr><th scope="col">Group ID</th><th scope="col">Name</th><th scope="col" class="number">Accounts</th></tr></thead><tbody id="account-groups"></tbody></table></div></section>
+      </div>
+      <div class="information-note"><span data-icon="info"></span><p>Balances use recorded transactions through the selected date. A negative balance means recorded expenses exceed income for that account; it is not a verified bank balance.</p></div>
+      <footer id="page-footer" class="page-footer"></footer>
+    </main>
+  </div>
+  <div id="dialog-root"></div><div id="toast" class="toast" role="status" hidden></div>
+  <noscript>Enable JavaScript to display account balances and reference lists.</noscript>
+</body>
+</html>
